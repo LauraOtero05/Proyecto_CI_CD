@@ -42,6 +42,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          if: always()
       - run: npm ci
       - name: Porcentajes de líneas y ramas
         run: npm run coverage

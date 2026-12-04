@@ -31,7 +31,7 @@ jobs:
       - name: Generar la documentación
         run: npm run docs:build
       - name: Montar carpeta site
-        run: mkdir -p site && cp -r site-src/* && cp -r dist/docs/*
+        run: mkdir -p site/api && cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Guardar artefacto
         uses: actions/upload-pages-artifact@v4
         with:

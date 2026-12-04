@@ -32,3 +32,8 @@ jobs:
         run: npm run docs:build
       - name: Montar carpeta site
         run: mkdir -p site && cp -r site-src/* && cp -r dist/docs/*
+      - name: Guardar artefacto
+        uses: actions/upload-pages-artifact@v4
+        with:
+        name: build-docs
+        path: site/ 

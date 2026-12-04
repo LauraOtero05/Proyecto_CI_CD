@@ -1,0 +1,39 @@
+name: Documentacion Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Validar la especificación
+        run: npm run openapi:lint
+      - name: Generar la documentación
+        run: npm run docs:build
+      - name: Montar carpeta site
+        run: mkdir -p site && cp -r site-src/* && cp -r dist/docs/*
+      - name: Guardar artefacto
+        uses: actions/upload-pages-artifact@v4
+        with:
+        name: build-docs
+        path: site/ 

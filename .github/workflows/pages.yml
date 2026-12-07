@@ -35,7 +35,6 @@ jobs:
       - name: Guardar artefacto
         uses: actions/upload-pages-artifact@v4
         with:
-          name: build-docs
           path: site/
   deploy:
     needs: build

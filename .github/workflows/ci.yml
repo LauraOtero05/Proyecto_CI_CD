@@ -51,3 +51,32 @@ jobs:
           name: coverage-report
           path: coverage/
         if: always()
+  e2e:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Construir y arrancar
+        env:
+          GIT_SHA: ${{ github.sha }}
+        run: docker compose up -d --build
+      - name: Esperar a la versión desplegada
+        run: node scripts/wait-for-version.js http://localhost:3000 "$GITHUB_SHA" 90
+      - name: Ejecutar los tests E2E
+        env:
+          BASE_URL: http://localhost:3000
+          EXPECTED_SHA: ${{ github.sha }}
+        run: npm run test:e2e
+      - name: Mostrar logs
+        run:  docker compose logs
+        if: failure()
+      - name: Apagar y borrar
+        run: docker compose down -v
+        if: always()

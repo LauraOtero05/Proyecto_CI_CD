@@ -48,5 +48,8 @@ jobs:
       - name: Construir y Publicar
         uses: docker/build-push-action@v6
         with:
+          context: .
           push: true
-          tags: user/app:latest
+          tags: |
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:${{ github.sha }}

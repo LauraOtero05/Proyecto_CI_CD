@@ -1,10 +1,10 @@
 name: Auditoria programada
 
 on:
-  workflow_dispatch:
   shedule:
     - cron: '17 7 * * *'
       timezone: "Europe/Madrid"
+  workflow_dispatch:
 
 permissions:
   contents: read

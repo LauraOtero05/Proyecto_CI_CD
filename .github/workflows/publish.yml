@@ -8,10 +8,11 @@ on:
 permissions:
   contents: read
 
-needs: CI, Documentation Pages
+
 
 jobs:
   verify:
+    needs: CI, Documentation Pages
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código

@@ -16,6 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Preparar Node
         uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
       - name: Instalar dependencias
         run: npm ci 
       - name: Ejecutar lint 
@@ -45,5 +48,28 @@ jobs:
       - name: Construir y Publicar
         uses: docker/build-push-action@v6
         with:
+          context: .
           push: true
-          tags: user/app:latest
+          tags: |
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:${{ github.sha }}
+  sbom:
+    needs: verify 
+    runs-on: ubuntu-latest 
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4 
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Generar inventario
+        run: npm run sbom
+      - name: Generar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: artefacto-sbom
+          path: dist/

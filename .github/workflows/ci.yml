@@ -46,7 +46,7 @@ jobs:
       - name: Porcentajes de líneas y ramas
         run: npm run coverage
       - name: Guardar coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
